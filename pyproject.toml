@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gstcheck"
+version = "0.1.0"
+description = "Validate Indian GST invoice data (GSTIN check digits, HSN/SAC, rate slabs, CGST/SGST vs IGST math, duplicates) before filing."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+excel = ["pandas>=2.0", "openpyxl>=3.1"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+gstcheck = "gstcheck.cli:main"
+
+[tool.setuptools]
+packages = ["gstcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
